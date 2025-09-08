@@ -1,0 +1,76 @@
+﻿@model Event
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+
+<div class="container my-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <!-- Header -->
+        <div class="card-header text-white fw-bold py-3"
+             style="background: linear-gradient(45deg, #007bff, #00c6ff); font-size:1.4rem;">
+            <i class="bi bi-plus-circle"></i> Create New Event
+        </div>
+
+        <!-- Body -->
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post" class="row g-3">
+                <!-- Title -->
+                <div class="col-md-6">
+                    <label asp-for="Title" class="form-label fw-semibold"></label>
+                    <input asp-for="Title" class="form-control rounded-3 shadow-sm" placeholder="Enter event title..." />
+                    <span asp-validation-for="Title" class="text-danger small"></span>
+                </div>
+
+                <!-- Date -->
+                <div class="col-md-6">
+                    <label asp-for="Date" class="form-label fw-semibold"></label>
+                    <input asp-for="Date" type="datetime-local" class="form-control rounded-3 shadow-sm" />
+                    <span asp-validation-for="Date" class="text-danger small"></span>
+                </div>
+
+                <!-- Organizer -->
+                <div class="col-md-6">
+                    <label asp-for="OrganizerName" class="form-label fw-semibold"></label>
+                    <input asp-for="OrganizerName" class="form-control rounded-3 shadow-sm" placeholder="Organizer name..." />
+                    <span asp-validation-for="OrganizerName" class="text-danger small"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Description" rows="4" class="form-control rounded-3 shadow-sm" placeholder="Write a short description..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-12 d-flex justify-content-end gap-2 mt-3">
+                    <button type="submit" class="btn btn-gradient px-4">
+                        <i class="bi bi-save"></i> Save
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-gradient {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        border: none;
+        color: white;
+        font-weight: 600;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(45deg, #20c997, #28a745);
+            box-shadow: 0 6px 18px rgba(32, 201, 151, 0.4);
+            transform: translateY(-2px);
+        }
+</style>
